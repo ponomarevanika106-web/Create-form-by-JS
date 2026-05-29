@@ -9,21 +9,21 @@ class Person {
 const container = document.createElement("div");
 container.className = "container";
 
-// ЗАГОЛОВОК
+// TITLE
 const title = document.createElement("h1");
 title.textContent = "CREATE AN ACCOUNT";
 
-// ПІДЗАГОЛОВОК
+// SUBTITLE
 const subtitle = document.createElement("p");
 subtitle.className = "subtitle";
 subtitle.textContent =
     "We always keep your name and email address private.";
 
-// ФОРМА
+// FORM
 const form = document.createElement("form");
 form.className = "form";
 
-// ФУНКЦІЯ INPUT
+// CREATE INPUT
 function createInput(type, placeholder, name) {
     const input = document.createElement("input");
     input.type = type;
@@ -32,7 +32,7 @@ function createInput(type, placeholder, name) {
     return input;
 }
 
-// РЯДОК
+// CREATE ROW
 function createRow(input1, input2) {
     const row = document.createElement("div");
     row.className = "row";
@@ -52,19 +52,58 @@ const confirmPasswordInput = createInput(
     "confirmPassword"
 );
 
-// EMAIL ERROR
-const emailError = document.createElement("div");
-emailError.className = "email-error";
-emailError.textContent = "Enter a valid email address";
-emailError.style.display = "none";
-
 // ROWS
 const row1 = createRow(firstNameInput, lastNameInput);
 const row2 = createRow(nickNameInput, emailInput);
 const row3 = createRow(passwordInput, confirmPasswordInput);
 
-// Додаємо блок помилки після email input
+// EMAIL ERROR
+const emailError = document.createElement("div");
+emailError.className = "error-message";
+emailError.textContent = "Enter a valid email address";
+emailError.style.display = "none";
+
 row2.append(emailError);
+
+// PASSWORD ERROR
+const passwordError = document.createElement("div");
+passwordError.className = "error-message";
+passwordError.textContent = "Passwords do not match";
+passwordError.style.display = "none";
+
+row3.append(passwordError);
+
+// EMAIL VALIDATION
+function validateEmail() {
+    const email = emailInput.value.trim();
+
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!emailPattern.test(email)) {
+        emailError.style.display = "block";
+    } else {
+        emailError.style.display = "none";
+    }
+}
+
+// PASSWORD VALIDATION
+function validatePassword() {
+    const password = passwordInput.value.trim();
+    const confirmPassword = confirmPasswordInput.value.trim();
+
+    if (password !== confirmPassword) {
+        passwordError.style.display = "block";
+    } else {
+        passwordError.style.display = "none";
+    }
+}
+
+// EMAIL EVENT
+emailInput.addEventListener("input", validateEmail);
+
+// PASSWORD EVENTS
+passwordInput.addEventListener("input", validatePassword);
+confirmPasswordInput.addEventListener("input", validatePassword);
 
 // RADIO OPTION
 function createOption(textTitle, textDesc, value) {
@@ -125,23 +164,7 @@ const button = document.createElement("button");
 button.type = "submit";
 button.textContent = "Create account";
 
-// EMAIL VALIDATION
-function validateEmail() {
-    const email = emailInput.value.trim();
-
-    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-    if (!emailPattern.test(email)) {
-        emailError.style.display = "block";
-    } else {
-        emailError.style.display = "none";
-    }
-}
-
-// Обробка зміни поля email
-emailInput.addEventListener("input", validateEmail);
-
-// FORM APPEND
+// APPEND FORM
 form.append(
     row1,
     row2,
@@ -152,13 +175,17 @@ form.append(
     button
 );
 
-// SUBMIT LOGIC
+// SUBMIT
 form.addEventListener("submit", function (event) {
     event.preventDefault();
 
     validateEmail();
+    validatePassword();
 
-    if (emailError.style.display === "block") {
+    if (
+        emailError.style.display === "block" ||
+        passwordError.style.display === "block"
+    ) {
         return;
     }
 
@@ -195,6 +222,7 @@ form.addEventListener("submit", function (event) {
     form.reset();
 
     emailError.style.display = "none";
+    passwordError.style.display = "none";
 });
 
 // ADD TO PAGE

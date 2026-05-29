@@ -43,6 +43,7 @@ h1 {
 .row {
     display: flex;
     gap: 20px;
+    flex-wrap: wrap;
 }
 
 .row input {
@@ -110,9 +111,9 @@ button:hover {
     background-color: #1d4ed8;
 }
 
-/* EMAIL ERROR */
+/* ERROR */
 
-.email-error {
+.error-message {
     width: 100%;
     border: 2px solid red;
     border-radius: 8px;
@@ -120,4 +121,5 @@ button:hover {
     color: red;
     background-color: #ffe5e5;
     font-size: 14px;
+}
 }
